@@ -183,6 +183,7 @@
   }
 
   function printTicket(html) {
+    $("ticket").className = "";
     $("ticket").innerHTML = html;
     setTimeout(() => window.print(), 50);
   }
@@ -402,14 +403,38 @@
   // ---------- QR Codes ----------
   function qrcodes() {
     $("view").innerHTML = `
-      <div class="p-head"><h1>QR Codes das mesas</h1></div>
-      <p class="muted" style="font-size:.9rem;margin-top:-.5rem">Imprima, recorte e cole cada QR na mesa. Cada um já abre o cardápio na mesa certa (clique no QR para testar).</p>
+      <div class="p-head"><h1>QR Codes das mesas</h1>
+        ${state.tables.length ? `<button class="btn btn-dark" style="margin-left:auto" data-qrprint="all">🖨️ Imprimir todos</button>` : ""}</div>
+      <p class="muted" style="font-size:.9rem;margin-top:-.5rem">Imprima, recorte e cole cada QR na mesa. Cada um já abre o cardápio na mesa certa.</p>
       ${state.tables.length ? "" : `<div class="card muted" style="text-align:center">Adicione mesas em <b>Mesas e caixa</b> para gerar os QR Codes.</div>`}
       <div class="grid g-qr">${state.tables.map((t) => `<div class="qrbox"><div style="font-weight:600;font-size:.9rem">${esc(state.restaurant.name)}</div>
         <div class="pill pill-yellow" style="font-size:1.3rem;margin:.4rem 0">MESA ${t.n}</div>
-        <a id="qr${t.n}" href="${clientUrl(t.n)}" target="_blank" style="display:flex;justify-content:center;margin:.25rem 0"></a>
-        <div style="font-weight:600;font-size:.85rem">Aponte a câmera para ver o cardápio</div></div>`).join("")}</div>`;
+        <div id="qr${t.n}" style="display:flex;justify-content:center;margin:.25rem 0"></div>
+        <div style="font-weight:600;font-size:.85rem">Aponte a câmera para ver o cardápio</div>
+        <div class="qr-actions">
+          <button class="btn btn-ghost btn-sm" data-qrprint="${t.n}">🖨️ Imprimir</button>
+          <a class="btn btn-primary btn-sm" href="${clientUrl(t.n)}" target="_blank">👁️ Ver cardápio</a>
+        </div></div>`).join("")}</div>`;
     if (window.QRCode) state.tables.forEach((t) => new QRCode($("qr" + t.n), { text: clientUrl(t.n), width: 160, height: 160, correctLevel: QRCode.CorrectLevel.M }));
+    $("view").onclick = (e) => {
+      const which = e.target.closest("[data-qrprint]")?.dataset.qrprint;
+      if (which) printQr(which === "all" ? state.tables.map((t) => t.n) : [+which]);
+    };
+  }
+
+  // Imprime só os QR escolhidos, em folha A4 (um cartão por mesa).
+  function printQr(nums) {
+    const cards = nums.map((n) => {
+      const src = $("qr" + n)?.querySelector("canvas")?.toDataURL() || $("qr" + n)?.querySelector("img")?.src || "";
+      return `<div class="qrcard"><div class="r">${esc(state.restaurant.name)}</div><div class="m">MESA ${n}</div>
+        <img src="${src}" alt=""><div class="h">Aponte a câmera para ver o cardápio</div></div>`;
+    }).join("");
+    const t = $("ticket");
+    t.className = "qrprint";
+    t.innerHTML = cards;
+    const done = () => { t.className = ""; window.removeEventListener("afterprint", done); };
+    window.addEventListener("afterprint", done);
+    setTimeout(() => window.print(), 50);
   }
 
   // ---------- Configurações ----------

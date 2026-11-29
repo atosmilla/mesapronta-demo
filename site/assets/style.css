@@ -156,3 +156,15 @@ h1, h2, h3 { margin: 0; }
 .step.done b { text-decoration: line-through; color: var(--muted); }
 .tcard .x { background: none; border: 0; font-size: 1.3rem; color: #bbb; }
 .c-empty { padding: 3rem 1rem; text-align: center; color: var(--muted); }
+
+/* ---------- QR Codes: ações e impressão em A4 ---------- */
+.qr-actions { display: flex; gap: .5rem; justify-content: center; flex-wrap: wrap; margin-top: .75rem; }
+@page qrsheet { size: A4; margin: 10mm; }
+@media print {
+  #ticket.qrprint { page: qrsheet; width: 100%; padding: 0; font-family: Inter, system-ui, sans-serif; display: flex; flex-wrap: wrap; gap: 6mm; justify-content: flex-start; }
+  #ticket.qrprint .qrcard { width: 58mm; border: 1.5px dashed #999; border-radius: 4mm; padding: 4mm; text-align: center; break-inside: avoid; }
+  #ticket.qrprint .r { font-weight: 700; font-size: 12px; }
+  #ticket.qrprint .m { display: inline-block; background: #FFC400 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; border-radius: 999px; padding: 1mm 4mm; font-weight: 900; font-size: 20px; margin: 2mm 0; }
+  #ticket.qrprint img { width: 42mm; height: 42mm; display: block; margin: 1mm auto; }
+  #ticket.qrprint .h { font-size: 11px; font-weight: 600; }
+}
