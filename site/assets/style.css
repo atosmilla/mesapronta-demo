@@ -135,3 +135,24 @@ h1, h2, h3 { margin: 0; }
   #ticket .row { display: flex; justify-content: space-between; gap: 6px; }
   #ticket .it { font-size: 15px; font-weight: 700; }
 }
+
+/* ---------- Conta e cadastro ---------- */
+.tabs { display: flex; background: var(--bg2); border-radius: 12px; padding: 4px; margin-bottom: 1rem; }
+.tabs button { flex: 1; border: 0; background: none; border-radius: 9px; padding: .55rem; font-weight: 600; color: #777; }
+.tabs button.active { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.linkbtn { background: none; border: 0; text-decoration: underline; font-weight: 600; color: var(--ink); }
+.c-thumb, .c-logo, .p-rest .av { overflow: hidden; }
+.c-thumb img, .c-logo img, .p-rest .av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.c-logo img, .p-rest .av img { object-fit: contain; background: #fff; }
+.sheet-hero img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.sheet-hero.photo { height: 220px; overflow: hidden; }
+.chip { display: flex; align-items: center; gap: .35rem; border: 1px solid var(--line); border-radius: 12px; padding: .4rem .5rem .4rem .8rem; margin-bottom: .4rem; }
+.chip button { background: none; border: 0; width: 32px; height: 32px; border-radius: 8px; }
+.chip button:hover { background: #f3f3f3; }
+.chip button:disabled { opacity: .25; pointer-events: none; }
+.step { display: flex; align-items: center; gap: .75rem; padding: .6rem 0; border-top: 1px solid #f2f2f2; }
+.step .ck { width: 30px; height: 30px; flex-shrink: 0; border-radius: 50%; display: grid; place-items: center; font-weight: 800; background: #eee; }
+.step.done .ck { background: var(--green); color: #fff; }
+.step.done b { text-decoration: line-through; color: var(--muted); }
+.tcard .x { background: none; border: 0; font-size: 1.3rem; color: #bbb; }
+.c-empty { padding: 3rem 1rem; text-align: center; color: var(--muted); }

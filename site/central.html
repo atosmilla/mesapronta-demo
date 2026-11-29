@@ -8,20 +8,33 @@
   <link rel="stylesheet" href="assets/style.css" />
 </head>
 <body>
-  <div class="demo-bar">DEMONSTRAÇÃO · os pedidos feitos no cardápio aparecem aqui se ele estiver aberto neste mesmo navegador · <a href="./">voltar</a></div>
+  <div class="demo-bar">DEMONSTRAÇÃO · os dados ficam salvos só neste navegador · <a href="./">voltar</a></div>
 
   <div id="login" class="login-wrap">
     <div style="width:100%;max-width:360px">
       <div style="text-align:center;margin-bottom:1.5rem"><span class="logo" style="font-size:1.5rem"><i>🍽</i>Mesa<b>Pronta</b></span></div>
       <div class="card">
-        <h2 style="font-size:1.25rem;margin-bottom:1rem">Entrar na sua central</h2>
-        <label class="label">E-mail</label>
-        <input class="input" value="demo@mesapronta.com.br" readonly />
-        <label class="label" style="margin-top:.8rem">Senha</label>
-        <input class="input" type="password" value="demonstracao" readonly />
-        <button class="btn btn-primary" id="enter" style="width:100%;margin-top:1rem">Entrar</button>
-        <p class="muted" style="font-size:.8rem;text-align:center;margin-bottom:0">Na demonstração o acesso já vem preenchido.</p>
+        <div class="tabs" id="tabs"><button data-t="new" class="active">Criar conta</button><button data-t="in">Entrar</button></div>
+        <form id="fNew">
+          <label class="label">Nome do restaurante</label>
+          <input class="input" id="nRest" maxlength="60" autocomplete="organization" placeholder="Ex.: Cantina da Praça" />
+          <label class="label" style="margin-top:.8rem">E-mail</label>
+          <input class="input" id="nEmail" type="email" autocomplete="email" placeholder="voce@seurestaurante.com.br" />
+          <label class="label" style="margin-top:.8rem">Crie uma senha</label>
+          <input class="input" id="nPass" type="password" autocomplete="new-password" placeholder="Mínimo 6 caracteres" />
+          <button class="btn btn-primary" style="width:100%;margin-top:1rem">Criar minha central</button>
+        </form>
+        <form id="fIn" class="hidden">
+          <label class="label">E-mail</label>
+          <input class="input" id="iEmail" type="email" autocomplete="email" />
+          <label class="label" style="margin-top:.8rem">Senha</label>
+          <input class="input" id="iPass" type="password" autocomplete="current-password" />
+          <button class="btn btn-primary" style="width:100%;margin-top:1rem">Entrar</button>
+        </form>
+        <p id="lErr" style="color:var(--red);font-weight:500;font-size:.9rem;margin:.6rem 0 0"></p>
+        <p class="muted" style="font-size:.78rem;margin-bottom:0">Demonstração: sua conta e seu cardápio ficam salvos <b>só neste navegador</b>. Não use a mesma senha de outros sites.</p>
       </div>
+      <p style="text-align:center;font-size:.9rem"><button class="linkbtn" id="sample">Prefiro ver um restaurante de exemplo já montado →</button></p>
     </div>
   </div>
 
@@ -40,8 +53,8 @@
           <button data-v="ver"><span>👁️</span><span class="txt">Ver cardápio</span></button>
         </nav>
         <div class="foot" style="padding:.75rem;border-top:1px solid var(--line);font-size:.75rem" >
-          <div class="muted">demo@mesapronta.com.br</div>
-          <button class="btn btn-ghost btn-sm" id="reset" style="width:100%;margin-top:.5rem">Recomeçar demonstração</button>
+          <div class="muted" id="who" style="overflow:hidden;text-overflow:ellipsis"></div>
+          <button class="btn btn-ghost btn-sm" id="logout" style="width:100%;margin-top:.5rem">Sair</button>
         </div>
       </aside>
       <main class="p-main" id="view"></main>

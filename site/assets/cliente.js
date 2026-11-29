@@ -1,6 +1,15 @@
 (function () {
-  const { load, update, onChange, brl, time, uid, esc, accepting, bill, toast } = MP;
-  const mesa = Number(new URLSearchParams(location.search).get("mesa")) || 3;
+  const { load, update, onChange, brl, time, uid, esc, thumb, logoHtml, accepting, bill, toast } = MP;
+  const params = new URLSearchParams(location.search);
+  const rest = params.get("r") || "restaurante-demo";
+  MP.use(rest);
+  const mesa = Number(params.get("mesa")) || (MP.isSample() ? 3 : 1);
+  if (!MP.isSample() && !MP.exists()) {
+    document.body.innerHTML = `<div class="demo-bar">DEMONSTRAÇÃO MesaPronta · <a href="./">voltar</a></div>
+      <div class="c-empty"><div style="font-size:3rem">🍽️</div><h2 style="color:var(--ink);margin:.5rem 0">Cardápio não encontrado neste aparelho</h2>
+      <p>Na demonstração, o cardápio fica salvo só no navegador onde a central foi criada.<br>Abra este link no mesmo navegador da central.</p></div>`;
+    return;
+  }
   let state = load();
   let cart = []; // {key, pid, qty, note}
   let obs = null;
@@ -13,13 +22,16 @@
   function renderStatic() {
     document.title = `${state.restaurant.name} — Mesa ${mesa}`;
     $("rname").textContent = state.restaurant.name;
-    $("logo").textContent = state.restaurant.name[0];
+    $("logo").innerHTML = logoHtml(state.restaurant);
     $("mesa").textContent = `Mesa ${mesa}`;
-    $("nav").innerHTML = state.categories.map((c, i) => `<button data-cat="${c.id}" class="${i === 0 ? "active" : ""}">${esc(c.name)}</button>`).join("");
+    const cats = state.categories.filter((c) => state.products.some((p) => p.cat === c.id));
+    $("nav").innerHTML = cats.map((c, i) => `<button data-cat="${c.id}" class="${i === 0 ? "active" : ""}">${esc(c.name)}</button>`).join("");
+    $("nav").classList.toggle("hidden", !cats.length);
     $("nav").onclick = (e) => {
       const b = e.target.closest("button");
       if (b) document.getElementById("sec-" + b.dataset.cat)?.scrollIntoView({ behavior: "smooth", block: "start" });
     };
+    if (obs) obs.disconnect();
     obs = new IntersectionObserver((entries) => {
       const v = entries.filter((x) => x.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
       if (v) document.querySelectorAll(".c-nav button").forEach((b) => b.classList.toggle("active", "sec-" + b.dataset.cat === v.target.id));
@@ -41,11 +53,11 @@
                 <div class="p">${brl(p.price)}</div>
                 ${p.soldOut ? `<div style="margin-top:4px"><span class="tag-out">ESGOTADO</span></div>` : ""}
               </div>
-              <div class="c-thumb" style="${p.soldOut ? "filter:grayscale(1)" : ""}">${p.emoji}</div>
+              <div class="c-thumb" style="${p.soldOut ? "filter:grayscale(1)" : ""}">${thumb(p)}</div>
             </button>`)
           .join("")}</section>`;
       })
-      .join("");
+      .join("") || `<div class="c-empty"><div style="font-size:3rem">👨‍🍳</div><b style="color:var(--ink)">O cardápio está sendo montado.</b><br>Os produtos aparecem aqui assim que o restaurante cadastrar.</div>`;
   }
   $("menu").onclick = (e) => {
     const b = e.target.closest(".c-item");
@@ -58,6 +70,7 @@
     const acc = accepting(state.restaurant);
     let n = "";
     if (!acc) n = `<div class="c-notice gray">Fora do horário de pedidos (${state.restaurant.openTime} às ${state.restaurant.closeTime}). Você ainda pode ver o cardápio.</div>`;
+    else if (!t) n = `<div class="c-notice gray">Mesa ${mesa} não está cadastrada neste restaurante. Você pode ver o cardápio.</div>`;
     else if (!open) n = `<div class="c-notice">A mesa ainda não foi liberada para pedidos. <button id="nCall">Chamar garçom</button></div>`;
     $("notice").innerHTML = n;
     if ($("nCall")) $("nCall").onclick = () => call("GARCOM");
@@ -67,8 +80,8 @@
     $("bWaiterTxt").textContent = state.calls.some((c) => c.mesa === mesa && c.reason === "GARCOM") ? "Chamado!" : "Garçom";
     // esgotados saem do carrinho
     const before = cart.length;
-    cart = cart.filter((i) => !product(i.pid)?.soldOut);
-    if (cart.length !== before) toast("Um item do seu pedido esgotou e foi removido.");
+    cart = cart.filter((i) => product(i.pid) && !product(i.pid).soldOut);
+    if (cart.length !== before) toast("Um item do seu pedido não está mais disponível e foi removido.");
     renderCartBar();
   }
 
@@ -95,7 +108,7 @@
     const p = product(pid);
     let q = 1;
     const order = canOrder();
-    sheet(`<div class="sheet-hero">${p.emoji}</div>
+    sheet(`<div class="sheet-hero ${p.photo ? "photo" : ""}">${thumb(p)}</div>
       <h3>${esc(p.name)}</h3>
       ${p.desc ? `<p class="muted" style="margin:.3rem 0 0">${esc(p.desc)}</p>` : ""}
       <div style="font-size:1.25rem;font-weight:700;margin:.5rem 0 1rem">${brl(p.price)}</div>
@@ -206,14 +219,16 @@
   $("bBill").onclick = openBill;
   $("bCart").onclick = openCart;
 
+  const menuSig = (s) => JSON.stringify([s.restaurant.name, (s.restaurant.logo || "").length, s.categories,
+    s.products.map((p) => [p.id, p.name, p.desc, p.price, p.cat, p.soldOut, (p.photo || "").length])]);
   let lastMenuSig = "";
   onChange((s) => {
     state = s;
-    const sig = JSON.stringify(s.products.map((p) => [p.id, p.soldOut]));
-    if (sig !== lastMenuSig) { lastMenuSig = sig; renderMenu(); document.querySelectorAll(".c-sec").forEach((el) => obs && obs.observe(el)); }
+    const sig = menuSig(s);
+    if (sig !== lastMenuSig) { lastMenuSig = sig; renderStatic(); }
     renderDynamic();
   });
   renderStatic();
-  lastMenuSig = JSON.stringify(state.products.map((p) => [p.id, p.soldOut]));
+  lastMenuSig = menuSig(state);
   renderDynamic();
 })();
