@@ -96,9 +96,9 @@ h1, h2, h3 { margin: 0; }
 .p-main h1 { font-size: 1.5rem; font-weight: 800; }
 .p-head { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-bottom: 1.25rem; }
 .grid { display: grid; gap: 1rem; }
-.g-orders { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.g-orders { grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); }
 .g-tables { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
-.g-qr { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+.g-qr { grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr)); }
 .order.new { border-color: var(--brand); box-shadow: 0 0 0 2px var(--brand); }
 .order.canceled { opacity: .5; }
 .mesa-badge { width: 56px; height: 56px; border-radius: 12px; background: var(--brand); display: grid; place-items: center; text-align: center; line-height: 1; flex-shrink: 0; }
@@ -107,8 +107,9 @@ h1, h2, h3 { margin: 0; }
 .note { color: var(--red); font-size: .85rem; padding-left: 1.4rem; }
 .tcard.open { background: var(--brand-soft); border-color: var(--brand); }
 .tcard.calling { box-shadow: 0 0 0 2px #e53935; }
-.calls { position: sticky; top: 0; z-index: 40; background: var(--brand); padding: .5rem; box-shadow: 0 2px 8px rgba(0,0,0,.1); }
-.calls .call { display: flex; align-items: center; gap: .75rem; background: #fff; border-radius: 12px; padding: .5rem 1rem; margin: .25rem 0; }
+#calls { position: sticky; top: 0; z-index: 40; }
+.calls { background: var(--brand); padding: .5rem; box-shadow: 0 2px 8px rgba(0,0,0,.1); }
+.calls .call { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; background: #fff; border-radius: 12px; padding: .5rem 1rem; margin: .25rem 0; }
 .bell { animation: pulse 1s infinite; font-size: 1.4rem; }
 @keyframes pulse { 50% { opacity: .35; } }
 .prow { display: flex; align-items: center; gap: .75rem; padding: .75rem 0; border-top: 1px solid #f2f2f2; }

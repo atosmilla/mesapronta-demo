@@ -64,11 +64,12 @@
   }
 
   function renderCalls() {
-    $("calls").innerHTML = state.calls.length
+    const html = state.calls.length
       ? `<div class="calls">${state.calls.map((c) => `<div class="call"><span class="bell">🔔</span><b style="font-size:1.1rem">Mesa ${c.mesa}</b>
           <span>${c.reason === "CONTA" ? "pediu a conta" : "está chamando o garçom"}</span><span class="muted" style="font-size:.85rem">${time(c.at)}</span>
           <button class="btn btn-dark btn-sm" style="margin-left:auto" data-call="${c.id}">Atendido</button></div>`).join("")}</div>`
       : "";
+    if ($("calls").innerHTML !== html) $("calls").innerHTML = html;
     $("calls").onclick = (e) => {
       const id = e.target.dataset.call;
       if (!id) return;
