@@ -226,7 +226,10 @@
           <div class="line" style="align-items:center"><span style="font-size:1.4rem;font-weight:800">Mesa ${t.n}</span>${calling ? '<span class="bell">🔔</span>' : ""}
             ${!t.session ? `<button class="x" title="Excluir mesa" data-del="${t.n}">×</button>` : ""}</div>
           ${t.session ? `<span style="color:var(--green);font-weight:600;font-size:.85rem">● Liberada</span><span style="font-size:1.15rem;font-weight:700">${brl(b.total)}</span>
-            <button class="btn btn-dark btn-sm" data-bill="${t.n}">Ver conta</button>`
+            <div style="display:flex;flex-wrap:wrap;gap:.5rem">
+              <button class="btn btn-dark btn-sm" style="flex:1;white-space:nowrap" data-bill="${t.n}">Ver conta</button>
+              <button class="btn btn-ghost btn-sm" style="flex:1;white-space:nowrap" data-close="${t.n}">Fechar mesa</button>
+            </div>`
           : `<span class="muted" style="font-size:.85rem">○ Livre</span><span style="font-size:1.15rem;font-weight:700;color:#ccc">—</span>
             <button class="btn btn-primary btn-sm" data-open="${t.n}">Liberar mesa</button>`}
         </div>`;
@@ -241,6 +244,15 @@
       const o = e.target.dataset.open, b = e.target.dataset.bill, d = e.target.dataset.del;
       if (o) { update((s) => (s.tables.find((t) => t.n === +o).session = uid())); refresh(); }
       if (b) openBill(+b);
+      const c = e.target.dataset.close;
+      if (c) {
+        const total = bill(state, state.tables.find((t) => t.n === +c).session).total;
+        if (!total || confirm(`A mesa ${c} tem ${brl(total)} em pedidos. Fechar mesmo assim? A mesa fica livre e os pedidos saem da tela.`)) {
+          update((s) => { s.tables.find((t) => t.n === +c).session = null; s.calls = s.calls.filter((x) => x.mesa !== +c); });
+          refresh();
+          toast(`Mesa ${c} fechada.`);
+        }
+      }
       if (d && confirm(`Excluir a mesa ${d}? O QR Code dela deixa de funcionar.`)) { update((s) => (s.tables = s.tables.filter((t) => t.n !== +d))); refresh(); }
     };
   }
