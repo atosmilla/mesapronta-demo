@@ -47,7 +47,9 @@
   function empty(name) {
     return {
       restaurant: { name, logo: null, openTime: "00:00", closeTime: "23:59", grace: 15, autoPrint: false },
-      categories: [], products: [], tables: [], orders: [], calls: [], nextOrder: 1,
+      // Seções prontas para o restaurante só preencher (pode renomear ou excluir).
+      categories: ["Entradas", "Pratos", "Lanches", "Acompanhamentos", "Bebidas", "Sobremesas"].map((name, i) => ({ id: "c" + (i + 1), name, emoji: "🍽️" })),
+      products: [], tables: [], orders: [], calls: [], nextOrder: 1,
     };
   }
 

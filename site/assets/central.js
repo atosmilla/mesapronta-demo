@@ -126,7 +126,7 @@
     const s = state;
     const steps = [
       [s.categories.length > 0, "Crie as seções do cardápio", "Ex.: Entradas, Pratos, Bebidas.", "cardapio"],
-      [s.products.length > 0, "Cadastre seus produtos", "Nome, preço, descrição e foto.", "cardapio"],
+      [s.products.length > 0, "Cadastre seus produtos", "Nome, preço, descrição e foto. As seções Bebidas, Lanches, Acompanhamentos etc. já estão prontas.", "cardapio"],
       [s.tables.length > 0, "Adicione suas mesas", "Cada mesa ganha o seu QR Code.", "mesas"],
       [s.tables.some((t) => t.session), "Libere uma mesa", "Mesa liberada pode receber pedidos.", "mesas"],
       [s.orders.length > 0, "Faça um pedido de teste", "Abra o cardápio da mesa e peça como cliente.", "ver"],
@@ -282,7 +282,7 @@
         <button class="btn btn-primary" style="margin-left:auto" id="newP" ${s.categories.length ? "" : "disabled"}>+ Novo produto</button></div>
       <div class="card" style="margin-bottom:1rem">
         <h2 style="font-size:1.1rem">Seções do cardápio</h2>
-        <p class="muted" style="font-size:.85rem;margin:.25rem 0 .75rem">Aparecem no lado esquerdo do cardápio do cliente, nesta ordem.</p>
+        <p class="muted" style="font-size:.85rem;margin:.25rem 0 .75rem">Já deixamos algumas seções prontas: renomeie, mude a ordem ou exclua as que não usar. Seções sem produto não aparecem para o cliente.</p>
         <div id="cats">${s.categories.map((c, i) => `<div class="chip">
           <span style="flex:1;font-weight:600">${esc(c.name)} <span class="muted" style="font-weight:400;font-size:.8rem">(${s.products.filter((p) => p.cat === c.id).length})</span></span>
           <button title="Subir" data-up="${i}" ${i === 0 ? "disabled" : ""}>↑</button>
