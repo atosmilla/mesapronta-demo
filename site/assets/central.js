@@ -89,10 +89,13 @@
 
   function refresh() { state = load(); render(); }
 
+  // Conta paga/fechada tira os pedidos da tela.
+  const activeOrders = () => state.orders.filter((o) => state.tables.some((t) => t.session === o.session));
+
   function render() {
     $("rn").textContent = state.restaurant.name;
     $("av").innerHTML = logoHtml(state.restaurant);
-    const pend = state.orders.filter((o) => !o.printed && !o.canceled).length;
+    const pend = activeOrders().filter((o) => !o.printed && !o.canceled).length;
     $("badge").textContent = pend;
     $("badge").classList.toggle("hidden", !pend);
     renderCalls();
@@ -146,7 +149,7 @@
 
   function pedidos() {
     const acc = accepting(state.restaurant);
-    const list = state.orders;
+    const list = activeOrders();
     const open = state.tables.find((t) => t.session);
     $("view").innerHTML = `
       <div class="p-head"><h1>Pedidos</h1>
