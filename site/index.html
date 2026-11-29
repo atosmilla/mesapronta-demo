@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#FFC400" />
+  <title>MesaPronta — Cardápio digital e pedido na mesa</title>
+  <meta name="description" content="Demonstração do MesaPronta: QR Code na mesa, cardápio no celular e pedido direto na cozinha." />
+  <link rel="stylesheet" href="assets/style.css" />
+  <style>
+    .hero { max-width: 960px; margin: 0 auto; padding: 3rem 1rem 2rem; text-align: center; }
+    .hero h1 { font-size: clamp(1.8rem, 5vw, 2.8rem); line-height: 1.15; margin: 1rem 0; }
+    .hero h1 mark { background: var(--brand); padding: 0 .3rem; border-radius: 8px; }
+    .hero p { font-size: 1.1rem; color: var(--muted); max-width: 620px; margin: 0 auto 1.5rem; }
+    .cta { display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; }
+    .cta .btn { font-size: 1.05rem; padding: .9rem 1.4rem; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 1rem 3rem; }
+    .steps { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); margin: 2rem 0; }
+    .steps .card b.n { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: var(--brand); margin-bottom: .5rem; }
+    .tip { background: var(--brand-soft); border: 1px solid var(--brand); border-radius: 18px; padding: 1.2rem; }
+    .plans { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 2rem; }
+    .plans ul { padding-left: 1.2rem; margin: .5rem 0 0; }
+    .plans li { margin: .3rem 0; }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <span class="logo" style="font-size:1.6rem"><i>🍽</i>Mesa<b>Pronta</b></span>
+    <h1>O cliente aponta a câmera, vê o cardápio e o <mark>pedido chega na cozinha</mark> com o número da mesa.</h1>
+    <p>Cardápio digital com QR Code em cada mesa, chamada de garçom, conta por pessoa e impressão automática do pedido.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="cliente.html?mesa=3" target="_blank">📱 Ver como cliente (Mesa 3)</a>
+      <a class="btn btn-dark" href="central.html" target="_blank">🖥️ Ver a central do restaurante</a>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="tip">
+      <b>💡 Como testar:</b> abra as duas páginas acima <b>no mesmo navegador</b>, lado a lado (ou o cardápio em uma aba e a central em outra).
+      Faça um pedido como cliente e veja ele aparecer na central com som. Teste também o botão <b>Garçom</b> e a <b>Conta</b>.
+      <div class="muted" style="font-size:.85rem;margin-top:.5rem">Esta é uma demonstração: os dados ficam só neste navegador, então um pedido feito no celular não aparece no computador. Na versão contratada tudo funciona em tempo real entre celular e computador.</div>
+    </div>
+
+    <div class="steps">
+      <div class="card"><b class="n">1</b><h3 style="margin:.2rem 0">QR Code na mesa</h3><div class="muted">Cada mesa tem seu QR. O restaurante imprime direto pela central.</div></div>
+      <div class="card"><b class="n">2</b><h3 style="margin:.2rem 0">Cliente pede pelo celular</h3><div class="muted">Escolhe os itens, escreve observações (“sem cebola”) e coloca o nome.</div></div>
+      <div class="card"><b class="n">3</b><h3 style="margin:.2rem 0">Cozinha recebe na hora</h3><div class="muted">O pedido aparece na central com aviso sonoro e sai na impressora térmica.</div></div>
+      <div class="card"><b class="n">4</b><h3 style="margin:.2rem 0">Caixa fecha a conta</h3><div class="muted">Total da mesa separado por nome, para cobrar cada pessoa sem confusão.</div></div>
+    </div>
+
+    <div class="plans">
+      <div class="card"><h3 style="margin:0">Plano Cardápio</h3><div class="muted">Para quem quer o garçom anotando os pedidos.</div>
+        <ul><li>Cardápio digital com fotos</li><li>QR Code por mesa</li><li>Botão “chamar garçom”</li><li>Itens esgotados e horário de funcionamento</li></ul></div>
+      <div class="card" style="border-color:var(--brand);border-width:2px"><h3 style="margin:0">Plano Pedido na Mesa</h3><div class="muted">O cliente pede direto pelo celular.</div>
+        <ul><li>Tudo do Plano Cardápio</li><li>Pedido pelo celular com observações</li><li>Central com aviso sonoro e impressão automática</li><li>Conta da mesa por pessoa e fechamento no caixa</li></ul></div>
+    </div>
+  </div>
+</body>
+</html>

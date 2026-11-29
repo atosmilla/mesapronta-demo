@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#FFC400" />
+  <title>Restaurante Demo — Cardápio</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <div class="demo-bar">DEMONSTRAÇÃO MesaPronta · <a href="./">voltar</a></div>
+  <header class="c-header">
+    <div class="c-logo" id="logo">R</div>
+    <div class="c-name" id="rname">Restaurante Demo</div>
+    <div class="pill pill-yellow" id="mesa">Mesa 3</div>
+  </header>
+  <div id="notice"></div>
+  <div class="c-wrap">
+    <nav class="c-nav" id="nav"></nav>
+    <main class="c-main" id="menu"></main>
+  </div>
+  <div class="c-bar">
+    <div class="row">
+      <button class="btn btn-ghost sq" id="bWaiter"><span>🔔</span><em id="bWaiterTxt" style="font-style:normal">Garçom</em></button>
+      <button class="btn btn-ghost sq" id="bBill"><span>🧾</span><em id="bBillTxt" style="font-style:normal">Conta</em></button>
+      <button class="btn btn-primary cart" id="bCart" disabled><span class="n" id="cartN">0</span><span>Pedido</span><span id="cartT">R$ 0,00</span></button>
+    </div>
+  </div>
+  <div id="sheet"></div>
+  <script src="assets/data.js"></script>
+  <script src="assets/cliente.js"></script>
+</body>
+</html>

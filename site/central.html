@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#FFC400" />
+  <title>Central do restaurante — MesaPronta</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <div class="demo-bar">DEMONSTRAÇÃO · os pedidos feitos no cardápio aparecem aqui se ele estiver aberto neste mesmo navegador · <a href="./">voltar</a></div>
+
+  <div id="login" class="login-wrap">
+    <div style="width:100%;max-width:360px">
+      <div style="text-align:center;margin-bottom:1.5rem"><span class="logo" style="font-size:1.5rem"><i>🍽</i>Mesa<b>Pronta</b></span></div>
+      <div class="card">
+        <h2 style="font-size:1.25rem;margin-bottom:1rem">Entrar na sua central</h2>
+        <label class="label">E-mail</label>
+        <input class="input" value="demo@mesapronta.com.br" readonly />
+        <label class="label" style="margin-top:.8rem">Senha</label>
+        <input class="input" type="password" value="demonstracao" readonly />
+        <button class="btn btn-primary" id="enter" style="width:100%;margin-top:1rem">Entrar</button>
+        <p class="muted" style="font-size:.8rem;text-align:center;margin-bottom:0">Na demonstração o acesso já vem preenchido.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="app" class="hidden">
+    <div id="calls"></div>
+    <div class="p-shell">
+      <aside class="p-side">
+        <div class="top"><span class="logo"><i>🍽</i>Mesa<b>Pronta</b></span></div>
+        <div class="p-rest"><div class="av" id="av">R</div><div class="txt"><div style="font-weight:600" id="rn">Restaurante Demo</div><div class="muted" style="font-size:.75rem">Plano Pedido na Mesa</div></div></div>
+        <nav class="p-nav" id="nav">
+          <button data-v="pedidos" class="active"><span>🧾</span><span class="txt">Pedidos</span><span class="badge hidden" id="badge">0</span></button>
+          <button data-v="mesas"><span>🍽️</span><span class="txt">Mesas e caixa</span></button>
+          <button data-v="cardapio"><span>📋</span><span class="txt">Cardápio</span></button>
+          <button data-v="qrcodes"><span>🔳</span><span class="txt">QR Codes</span></button>
+          <button data-v="config"><span>⚙️</span><span class="txt">Configurações</span></button>
+          <button data-v="ver"><span>👁️</span><span class="txt">Ver cardápio</span></button>
+        </nav>
+        <div class="foot" style="padding:.75rem;border-top:1px solid var(--line);font-size:.75rem" >
+          <div class="muted">demo@mesapronta.com.br</div>
+          <button class="btn btn-ghost btn-sm" id="reset" style="width:100%;margin-top:.5rem">Recomeçar demonstração</button>
+        </div>
+      </aside>
+      <main class="p-main" id="view"></main>
+    </div>
+    <div id="sheet"></div>
+  </div>
+  <div id="ticket"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="assets/data.js"></script>
+  <script src="assets/central.js"></script>
+</body>
+</html>
