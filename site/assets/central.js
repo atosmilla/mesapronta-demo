@@ -58,7 +58,7 @@
     if (v === "ver") {
       const t = state.tables.find((x) => x.session) || state.tables[0];
       if (!t) return toast("Adicione uma mesa primeiro (em “Mesas e caixa”).");
-      window.open(clientUrl(t.n), "_blank");
+      location.href = clientUrl(t.n);
       return;
     }
     view = v;
@@ -152,7 +152,7 @@
       <div class="p-head"><h1>Pedidos</h1>
         <span class="pill ${acc ? "pill-green" : "pill-gray"}">${acc ? "Recebendo pedidos" : "Fora do horário"} · ${state.restaurant.openTime}–${state.restaurant.closeTime}</span>
         <span class="muted" style="font-size:.85rem">Impressão automática: ${state.restaurant.autoPrint ? "ligada" : "desligada"}</span>
-        ${open ? `<a class="btn btn-primary btn-sm" style="margin-left:auto" href="${clientUrl(open.n)}" target="_blank">Abrir cardápio da Mesa ${open.n} ↗</a>` : ""}
+        ${open ? `<a class="btn btn-primary btn-sm" style="margin-left:auto" href="${clientUrl(open.n)}">Abrir cardápio da Mesa ${open.n}</a>` : ""}
       </div>
       ${checklist()}
       ${list.length ? "" : `<div class="card muted" style="text-align:center">Nenhum pedido ainda. Quando um cliente pedir pelo celular, o pedido aparece aqui com aviso sonoro.</div>`}
@@ -413,7 +413,7 @@
         <div style="font-weight:600;font-size:.85rem">Aponte a câmera para ver o cardápio</div>
         <div class="qr-actions">
           <button class="btn btn-ghost btn-sm" data-qrprint="${t.n}">🖨️ Imprimir</button>
-          <a class="btn btn-primary btn-sm" href="${clientUrl(t.n)}" target="_blank">👁️ Ver cardápio</a>
+          <a class="btn btn-primary btn-sm" href="${clientUrl(t.n)}">👁️ Ver cardápio</a>
         </div></div>`).join("")}</div>`;
     if (window.QRCode) state.tables.forEach((t) => new QRCode($("qr" + t.n), { text: clientUrl(t.n), width: 160, height: 160, correctLevel: QRCode.CorrectLevel.M }));
     $("view").onclick = (e) => {
